@@ -1,15 +1,6 @@
 from flask import Flask
 import random
-app = Flask(__name__)
-def gen_pass():
-    global password
-    elements = "+-/*!&$#?=@<>123456789"
-    password = ""
-
-    for i in range(10):
-        password += random.choice(elements)
-    return password
-    
+app = Flask(__name__)  
 @app.route("/")
 def index():
     return  '<h1>Привет! Здесь ты можешь узнать пару интересных фактов о технологических зависимостях</h1><a href="/random_fact">Посмотреть случайный факт!</a><a href="/password">Создпть Пароль!</a>'
